@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  node-app:
+    image: node:lts
+    container_name: my-node-container
+    working_dir: /app
+    command: node index.js
+    volumes:
+      - .:/app
+    # Опционально: проброс порта, если приложение — веб-сервер
+    ports:
+      - "3000:3000"
